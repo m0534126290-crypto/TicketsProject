@@ -22,7 +22,7 @@ namespace פרויקט.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("פרויקט.Models.Event", b =>
+            modelBuilder.Entity("Entities.Event", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -34,7 +34,6 @@ namespace פרויקט.Migrations
                         .HasColumnType("decimal(10,2)");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("EventDate")
@@ -53,7 +52,7 @@ namespace פרויקט.Migrations
                     b.ToTable("Events");
                 });
 
-            modelBuilder.Entity("פרויקט.Models.Order", b =>
+            modelBuilder.Entity("Entities.Order", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -96,7 +95,7 @@ namespace פרויקט.Migrations
                     b.ToTable("Orders");
                 });
 
-            modelBuilder.Entity("פרויקט.Models.Seat", b =>
+            modelBuilder.Entity("Entities.Seat", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -120,7 +119,7 @@ namespace פרויקט.Migrations
                     b.ToTable("Seats");
                 });
 
-            modelBuilder.Entity("פרויקט.Models.User", b =>
+            modelBuilder.Entity("Entities.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -156,21 +155,21 @@ namespace פרויקט.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("פרויקט.Models.Order", b =>
+            modelBuilder.Entity("Entities.Order", b =>
                 {
-                    b.HasOne("פרויקט.Models.Event", "Event")
+                    b.HasOne("Entities.Event", "Event")
                         .WithMany("Orders")
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("פרויקט.Models.Seat", "Seat")
+                    b.HasOne("Entities.Seat", "Seat")
                         .WithMany()
                         .HasForeignKey("SeatId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("פרויקט.Models.User", "User")
+                    b.HasOne("Entities.User", "User")
                         .WithMany("Orders")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -183,12 +182,12 @@ namespace פרויקט.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("פרויקט.Models.Event", b =>
+            modelBuilder.Entity("Entities.Event", b =>
                 {
                     b.Navigation("Orders");
                 });
 
-            modelBuilder.Entity("פרויקט.Models.User", b =>
+            modelBuilder.Entity("Entities.User", b =>
                 {
                     b.Navigation("Orders");
                 });

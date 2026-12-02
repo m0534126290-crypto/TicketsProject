@@ -1,34 +1,43 @@
-﻿using Entities;
+﻿using AutoMapper;
+using DTO;
+using Entities;
 using פרויקט;
 
 namespace BL
 {
     public class UserBl
     {
-        // BL פונה ל-DAL
         private readonly UserService _dal = new UserService();
+        private readonly IMapper _mapper = MapperConfig.Mapper;
 
         // R - כל הלקוחות
-        public List<User> GetAll()
+        public List<UserDto> GetAll()
         {
-            return _dal.GetAll();
+            List<User> users = _dal.GetAll();
+            return _mapper.Map<List<UserDto>>(users);
         }
 
-        // R - לקוח אחד לפי מזהה
-        public User? GetById(int id)
+        // R - לקוח אחד
+        public UserDto? GetById(int id)
         {
-            return _dal.GetById(id);
+            User? user = _dal.GetById(id);
+            if (user == null) return null;
+            return _mapper.Map<UserDto>(user);
         }
 
         // C - הוספה (מחזיר null אם תעודת הזהות כבר קיימת)
-        public User? Add(User user)
+        public UserDto? Add(UserDto dto)
         {
-            return _dal.Add(user);
+            User user = _mapper.Map<User>(dto);
+            User? created = _dal.Add(user);
+            if (created == null) return null;
+            return _mapper.Map<UserDto>(created);
         }
 
         // U - עדכון
-        public bool Update(int id, User user)
+        public bool Update(int id, UserDto dto)
         {
+            User user = _mapper.Map<User>(dto);
             return _dal.Update(id, user);
         }
 

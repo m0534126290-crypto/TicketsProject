@@ -19,6 +19,6 @@ namespace Entities
 
         [Required]
         [MaxLength(15)]
-        public string Location { get; set; }
+        public string Location { get; set; } = "";
     }
 }

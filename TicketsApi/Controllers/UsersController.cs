@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Entities;
+using DTO;
 using BL;
 
 namespace TicketsApi.Controllers
@@ -8,19 +8,19 @@ namespace TicketsApi.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-        // ה-Controller פונה רק ל-BL
+        // ה-Controller פונה רק ל-BL, ועובד רק עם DTO
         private readonly UserBl _bl = new UserBl();
 
         // GET api/Users - כל הלקוחות
         [HttpGet]
-        public ActionResult<List<User>> GetAll()
+        public ActionResult<List<UserDto>> GetAll()
         {
             return _bl.GetAll();
         }
 
         // GET api/Users/5 - לקוח אחד
         [HttpGet("{id}")]
-        public ActionResult<User> GetById(int id)
+        public ActionResult<UserDto> GetById(int id)
         {
             var user = _bl.GetById(id);
             if (user == null) return NotFound();
@@ -29,7 +29,7 @@ namespace TicketsApi.Controllers
 
         // POST api/Users - הוספת לקוח
         [HttpPost]
-        public ActionResult<User> Add(User user)
+        public ActionResult<UserDto> Add(UserDto user)
         {
             var created = _bl.Add(user);
             if (created == null) return Conflict("תעודת הזהות כבר רשומה במערכת");   // 409
@@ -38,7 +38,7 @@ namespace TicketsApi.Controllers
 
         // PUT api/Users/5 - עדכון לקוח
         [HttpPut("{id}")]
-        public IActionResult Update(int id, User user)
+        public IActionResult Update(int id, UserDto user)
         {
             bool ok = _bl.Update(id, user);
             if (!ok) return NotFound();

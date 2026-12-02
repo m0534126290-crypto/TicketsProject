@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Entities;
+using DTO;
 using BL;
 
 namespace TicketsApi.Controllers
@@ -8,19 +8,19 @@ namespace TicketsApi.Controllers
     [ApiController]
     public class OrdersController : ControllerBase
     {
-        // ה-Controller פונה רק ל-BL
+        // ה-Controller פונה רק ל-BL, ועובד רק עם DTO
         private readonly OrderBl _bl = new OrderBl();
 
         // GET api/Orders - כל ההזמנות
         [HttpGet]
-        public ActionResult<List<Order>> GetAll()
+        public ActionResult<List<OrderDto>> GetAll()
         {
             return _bl.GetAll();
         }
 
         // GET api/Orders/5 - הזמנה אחת
         [HttpGet("{id}")]
-        public ActionResult<Order> GetById(int id)
+        public ActionResult<OrderDto> GetById(int id)
         {
             var order = _bl.GetById(id);
             if (order == null) return NotFound();
@@ -29,7 +29,7 @@ namespace TicketsApi.Controllers
 
         // POST api/Orders - הזמנה חדשה (שמירת מקום)
         [HttpPost]
-        public ActionResult<Order> Add(Order order)
+        public ActionResult<OrderDto> Add(OrderDto order)
         {
             var created = _bl.Add(order);
             if (created == null) return Conflict("המקום כבר תפוס לאירוע הזה");   // 409
@@ -38,7 +38,7 @@ namespace TicketsApi.Controllers
 
         // PUT api/Orders/5 - עדכון הזמנה (למשל: מעבר ל"שולם")
         [HttpPut("{id}")]
-        public IActionResult Update(int id, Order order)
+        public IActionResult Update(int id, OrderDto order)
         {
             bool ok = _bl.Update(id, order);
             if (!ok) return NotFound();

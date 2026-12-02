@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Entities;
+using DTO;
 using BL;
 
 namespace TicketsApi.Controllers
@@ -8,19 +8,19 @@ namespace TicketsApi.Controllers
     [ApiController]
     public class SeatsController : ControllerBase
     {
-        // ה-Controller פונה רק ל-BL
+        // ה-Controller פונה רק ל-BL, ועובד רק עם DTO
         private readonly SeatBl _bl = new SeatBl();
 
         // GET api/Seats - כל המקומות
         [HttpGet]
-        public ActionResult<List<Seat>> GetAll()
+        public ActionResult<List<SeatDto>> GetAll()
         {
             return _bl.GetAll();
         }
 
         // GET api/Seats/5 - מקום אחד
         [HttpGet("{id}")]
-        public ActionResult<Seat> GetById(int id)
+        public ActionResult<SeatDto> GetById(int id)
         {
             var seat = _bl.GetById(id);
             if (seat == null) return NotFound();
@@ -29,7 +29,7 @@ namespace TicketsApi.Controllers
 
         // POST api/Seats - הוספת מקום
         [HttpPost]
-        public ActionResult<Seat> Add(Seat seat)
+        public ActionResult<SeatDto> Add(SeatDto seat)
         {
             var created = _bl.Add(seat);
             return Ok(created);
@@ -37,7 +37,7 @@ namespace TicketsApi.Controllers
 
         // PUT api/Seats/5 - עדכון מקום
         [HttpPut("{id}")]
-        public IActionResult Update(int id, Seat seat)
+        public IActionResult Update(int id, SeatDto seat)
         {
             bool ok = _bl.Update(id, seat);
             if (!ok) return NotFound();

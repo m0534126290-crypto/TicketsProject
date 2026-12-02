@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Entities;
+using DTO;
 using BL;
 
 namespace TicketsApi.Controllers
@@ -8,19 +8,19 @@ namespace TicketsApi.Controllers
     [ApiController]
     public class EventsController : ControllerBase
     {
-        // ה-Controller פונה רק ל-BL
+        // ה-Controller פונה רק ל-BL, ועובד רק עם DTO
         private readonly EventBl _bl = new EventBl();
 
         // GET api/Events - כל האירועים
         [HttpGet]
-        public ActionResult<List<Event>> GetAll()
+        public ActionResult<List<EventDto>> GetAll()
         {
             return _bl.GetAll();
         }
 
         // GET api/Events/5 - אירוע אחד
         [HttpGet("{id}")]
-        public ActionResult<Event> GetById(int id)
+        public ActionResult<EventDto> GetById(int id)
         {
             var ev = _bl.GetById(id);
             if (ev == null) return NotFound();   // 404 - לא נמצא
@@ -29,7 +29,7 @@ namespace TicketsApi.Controllers
 
         // POST api/Events - הוספת אירוע
         [HttpPost]
-        public ActionResult<Event> Add(Event ev)
+        public ActionResult<EventDto> Add(EventDto ev)
         {
             var created = _bl.Add(ev);
             return Ok(created);
@@ -37,7 +37,7 @@ namespace TicketsApi.Controllers
 
         // PUT api/Events/5 - עדכון אירוע
         [HttpPut("{id}")]
-        public IActionResult Update(int id, Event ev)
+        public IActionResult Update(int id, EventDto ev)
         {
             bool ok = _bl.Update(id, ev);
             if (!ok) return NotFound();
